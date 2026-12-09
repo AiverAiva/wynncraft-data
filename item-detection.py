@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+import gzip
 import time
 from pymongo import MongoClient
 import requests
@@ -12,12 +14,14 @@ API_URL = "https://api.wynncraft.com/v3/item/database?fullResult"
 # MongoDB Configuration
 DB_NAME = "wynnpool"
 COLLECTION_ITEM_CHANGELOG = "item_changelog"
+COLLECTION_ITEM_CHANGELOG_SNAPSHOTS = "item_changelog_snapshots"
 
 # MongoDB Connection
 mongodb_uri = os.getenv("MONGODB_URI")
 client = MongoClient(mongodb_uri)
 db = client[DB_NAME]
 item_changelog_collection = db[COLLECTION_ITEM_CHANGELOG]
+item_changelog_snapshots_collection = db[COLLECTION_ITEM_CHANGELOG_SNAPSHOTS]
 
 # Path to store the previous data
 DATA_FILE = "previous_item_data.json"
@@ -142,6 +146,34 @@ def compare_items(previous_data, current_data, timestamp):
     return changes
 
 
+def save_changelog_snapshot(changes, timestamp):
+    grouped = {"add": [], "modify": [], "remove": []}
+    for change in changes:
+        status = change.get("status")
+        if status in grouped:
+            grouped[status].append(
+                {k: (str(v) if k == "_id" else v) for k, v in change.items()}
+            )
+
+    compressed = gzip.compress(
+        json.dumps(grouped, separators=(",", ":")).encode("utf-8")
+    )
+    item_changelog_snapshots_collection.update_one(
+        {"timestamp": timestamp},
+        {
+            "$set": {
+                "timestamp": timestamp,
+                "encoding": "gzip",
+                "counts": {k: len(v) for k, v in grouped.items()},
+                "data": compressed,
+                "updatedAt": datetime.now(timezone.utc),
+            }
+        },
+        upsert=True,
+    )
+    print(f"Saved gzipped changelog snapshot for {timestamp} ({len(compressed)} bytes).")
+
+
 def main():
     try:
         # Fetch the current data
@@ -160,6 +192,7 @@ def main():
             # Insert changes into MongoDB
             item_changelog_collection.insert_many(changes)
             print(f"Stored {len(changes)} item changes into the database.")
+            save_changelog_snapshot(changes, timestamp)
             print("CHANGES_FOUND")
 
         # Save the current data for future comparisons
@@ -168,6 +201,7 @@ def main():
 
     except Exception as e:
         print(f"An error occurred: {e}")
+        raise
 
 
 if __name__ == "__main__":
