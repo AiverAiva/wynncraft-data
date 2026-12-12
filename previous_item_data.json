@@ -21838,44 +21838,7 @@
             "intelligenceRequirement": 0,
             "defenceRequirement": 15,
             "agilityRequirement": 0
-        },
-        "droppedBy": [
-            {
-                "name": "Murex Mollusk",
-                "coords": [
-                    [
-                        -1526,
-                        120,
-                        -1131,
-                        20
-                    ],
-                    [
-                        -1523,
-                        121,
-                        -1420,
-                        15
-                    ],
-                    [
-                        -1473,
-                        120,
-                        -1321,
-                        15
-                    ],
-                    [
-                        -1264,
-                        85,
-                        -1299,
-                        5
-                    ],
-                    [
-                        -1251,
-                        81,
-                        -1251,
-                        7
-                    ]
-                ]
-            }
-        ]
+        }
     },
     "Longwave": {
         "displayName": "Longwave",
@@ -51246,7 +51209,7 @@
             "intelligence": 50
         },
         "majorIds": {
-            "Ice Storm": "<span class='font-ascii' style='color:#AAAAAA'>Arrow Shield and Snowstorm's radius' increase by 6 blocks. Arrow Shield's charges are doubled, but no longer give defense.</span>"
+            "Ice Storm": "<span class='font-ascii' style='color:#AAAAAA'>Arrow Shield's radius is increased by 6 blocks, and enemies in range will be slowed by 40%. Arrow Shield's charges are doubled, but no longer give defense.</span>"
         },
         "powderSlots": 2,
         "lore": "<span class='font-ascii' style='color:#AAAAAA'>Whipping, chilling winds, and circling hailstones the size of boulders-the eye of your storm is the only safe place to be.</span>",
@@ -59647,6 +59610,69 @@
             "baseFireDefence": 150,
             "baseEarthDefence": 200,
             "baseThunderDefence": 150
+        }
+    },
+    "Cursed Mandrake": {
+        "displayName": "Cursed Mandrake",
+        "internalName": "Cursed Mandrake",
+        "type": "ingredient",
+        "icon": {
+            "value": {
+                "id": "minecraft:potion",
+                "name": "ingredient.megaFern",
+                "customModelData": {
+                    "rangeDispatch": [
+                        2341
+                    ]
+                }
+            },
+            "format": "attribute"
+        },
+        "emblem": "square",
+        "tier": "TIER_3",
+        "requirements": {
+            "level": 108,
+            "skills": [
+                "armouring",
+                "alchemism"
+            ]
+        },
+        "identifications": {
+            "poison": {
+                "min": 1200,
+                "raw": 1200,
+                "max": 1400
+            },
+            "rawIntelligence": {
+                "min": -10,
+                "raw": -10,
+                "max": -8
+            },
+            "healingEfficiency": {
+                "min": -8,
+                "raw": -8,
+                "max": -6
+            }
+        },
+        "consumableOnlyIDs": {
+            "duration": -180,
+            "charges": 0
+        },
+        "ingredientPositionModifiers": {
+            "left": 0,
+            "right": 0,
+            "above": 0,
+            "under": 0,
+            "touching": 0,
+            "notTouching": 0
+        },
+        "itemOnlyIDs": {
+            "durabilityModifier": -161000,
+            "strengthRequirement": 30,
+            "dexterityRequirement": 0,
+            "intelligenceRequirement": -20,
+            "defenceRequirement": 0,
+            "agilityRequirement": 0
         }
     },
     "Deceptively Large Bag": {
@@ -139048,53 +139074,7 @@
             "intelligenceRequirement": 0,
             "defenceRequirement": 0,
             "agilityRequirement": 0
-        },
-        "droppedBy": [
-            {
-                "name": "Abyss Rukh",
-                "coords": null
-            },
-            {
-                "name": "Abyss Rukh",
-                "coords": null
-            },
-            {
-                "name": "Spectre of Emptiness ",
-                "coords": false
-            },
-            {
-                "name": "Spectre of Regret",
-                "coords": false
-            },
-            {
-                "name": "Photophobic Devourer",
-                "coords": false
-            },
-            {
-                "name": "Phantasm of Regret",
-                "coords": false
-            },
-            {
-                "name": "Phantasm of Emptiness",
-                "coords": false
-            },
-            {
-                "name": "Void Spirula",
-                "coords": false
-            },
-            {
-                "name": "Crystal Guardian",
-                "coords": false
-            },
-            {
-                "name": "Hollow Grovetender",
-                "coords": false
-            },
-            {
-                "name": "Distorted Body",
-                "coords": null
-            }
-        ]
+        }
     },
     "Voidstone Arpes": {
         "displayName": "Voidstone Arpes",
@@ -174207,12 +174187,7 @@
         "icon": {
             "value": {
                 "id": "minecraft:potion",
-                "name": "dagger.earth3",
-                "customModelData": {
-                    "rangeDispatch": [
-                        838
-                    ]
-                }
+                "name": "dagger.earth3"
             },
             "format": "attribute"
         },
@@ -174233,7 +174208,7 @@
             "strength": 75
         },
         "majorIds": {
-            "Mayday": "<span class='font-ascii' style='color:#AAAAAA'>Jasmine Bloom deals no damage but makes enemies 10% more vulnerable, and causes Swan Dive to only activate at max Momemtum, dealing <span class='font-ascii' style='color:#FF5555'><span class='font-common'>\ue002</span>+400%</span>. </span></span>"
+            "Mayday": "<span class='font-ascii' style='color:#AAAAAA'>Jasmine Bloom deals no damage but makes enemies 10% more vulnerable, and causes Swan Dive to only activate at max Momentum, dealing <span class='font-ascii' style='color:#FF5555'><span class='font-common'>\ue002</span>+400%</span>. </span></span>"
         },
         "powderSlots": 4,
         "lore": "<span class='font-ascii' style='color:#AAAAAA'>For whatever reason, the engineer who designed this weapon is infamous for adding unnecessary self-destruct buttons to all her inventions.</span>",
