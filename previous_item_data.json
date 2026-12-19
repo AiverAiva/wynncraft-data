@@ -352627,7 +352627,7 @@
         "icon": {
             "value": {
                 "id": "minecraft:potion",
-                "name": "wand.water2"
+                "name": "wand.water1"
             },
             "format": "attribute"
         },
